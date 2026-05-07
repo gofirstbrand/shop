@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoFirst Apparel — Be first</title>
+  <meta name="description" content="Quiet pieces. Limited drops. The list gets in before anyone else." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0f1115;
+      --bg-elev:  #171a21;
+      --surface:  #1c2029;
+      --surface2: #242834;
+      --border:   #2a2f3a;
+      --text:     #e7e9ee;
+      --dim:      #8a909c;
+      --faint:    #5a5f6a;
+      --white:    #ffffff;
+      --success:  #10b981;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Atmosphere */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255,255,255,0.04), transparent 60%),
+        radial-gradient(ellipse 60% 60% at 50% 100%, rgba(255,255,255,0.025), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container { position: relative; z-index: 1; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 60px;
+      background: rgba(15, 17, 21, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .nav-logo svg { height: 22px; width: auto; display: block; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--dim);
+      transition: color .15s;
+    }
+    .nav-link:hover { color: var(--text); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--bg);
+      border: none;
+      border-radius: 100px;
+      padding: 9px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .15s, transform .15s;
+    }
+    .nav-cta:hover { opacity: .85; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: calc(100vh - 60px);
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 140px 32px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -.035em;
+      color: var(--white);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--dim);
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 1.4vw, 18px);
+      line-height: 1.6;
+      color: var(--dim);
+      margin: 0 auto 40px;
+      max-width: 460px;
+      opacity: 0;
+      animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+    }
+
+    /* ── FORM ── */
+    .form-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 6px 6px 22px;
+      max-width: 440px;
+      margin: 0 auto;
+      transition: border-color .2s ease, background .2s ease;
+      opacity: 0;
+      animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+    }
+
+    .form-wrap:focus-within {
+      border-color: rgba(255,255,255,0.22);
+      background: var(--bg-elev);
+    }
+
+    .form-wrap.error {
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .form-wrap input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 12px 0;
+      min-width: 0;
+    }
+
+    .form-wrap input::placeholder {
+      color: var(--faint);
+    }
+
+    .form-submit {
+      background: var(--white);
+      color: var(--bg);
+      border: none;
+      border-radius: 100px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity .15s, transform .15s;
+    }
+
+    .form-submit:hover {
+      opacity: .9;
+      transform: translateY(-1px);
+    }
+
+    .form-submit:disabled {
+      opacity: 0.5;
+      cursor: wait;
+      transform: none;
+    }
+
+    .form-meta {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--faint);
+      min-height: 20px;
+      opacity: 0;
+      animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+    }
+
+    .form-meta.error-state {
+      color: #ef4444;
+    }
+
+    /* ── SUCCESS STATE ── */
+    .form-success {
+      display: none;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .form-success.show {
+      display: block;
+      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .form-success-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .form-success-icon svg { width: 20px; height: 20px; }
+
+    .form-success-text {
+      font-size: 16px;
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .form-success-sub {
+      font-size: 13px;
+      color: var(--dim);
+      line-height: 1.5;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ── FOOTER ── */
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 32px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      font-size: 12px;
+      color: var(--faint);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: var(--faint);
+      transition: color .15s;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ── ANIMATIONS ── */
+    nav { opacity: 0; animation: fadeIn 0.6s ease 0.1s forwards; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      nav, .hero h1, .hero-sub, .form-wrap, .form-meta, .form-success {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 0 20px; }
+      .nav-links { gap: 18px; }
+      .nav-link { font-size: 13px; }
+
+      .hero {
+        padding: 120px 20px 60px;
+        min-height: calc(100vh - 60px);
+      }
+
+      .form-wrap {
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 14px;
+        padding: 8px;
+        gap: 6px;
+      }
+      .form-wrap input {
+        padding: 14px 14px;
+        text-align: center;
+      }
+      .form-submit {
+        width: 100%;
+        padding: 14px 22px;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 12px;
+        padding: 24px;
+        text-align: center;
+      }
+    }
+
+    /* ── SELECTION ── */
+    ::selection {
+      background: var(--white);
+      color: var(--bg);
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- NAV -->
+  <nav>
+    <a href="/" class="nav-logo" aria-label="GoFirst">
+      <svg viewBox="0 0 757.6 254.59" xmlns="http://www.w3.org/2000/svg" fill="white">
+        <polygon points="0 253.93 134.02 253.93 204.56 84.64 70.54 84.64 0 253.93"/>
+        <polygon points="171.62 253.93 305.64 253.93 376.18 84.64 242.16 84.64 171.62 253.93"/>
+        <polygon points="345.8 254.59 479.82 254.59 550.36 85.3 416.34 85.3 345.8 254.59"/>
+        <polygon points="553.04 169.29 687.06 169.29 757.6 0 623.58 0 553.04 169.29"/>
+      </svg>
+    </a>
+    <div class="nav-links">
+      <a href="/" class="nav-link">Home</a>
+      <a href="/app" class="nav-link">App</a>
+      <a href="/app" class="nav-cta">Launch App</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Be first.<br><em>When the gear drops.</em></h1>
+
+    <p class="hero-sub">
+      GoFirst Apparel is coming. Quiet pieces, limited drops. The list gets in before anyone else.
+    </p>
+
+    <form class="form-wrap" id="waitlist-form" novalidate>
+      <input
+        type="email"
+        name="email"
+        placeholder="your@email.com"
+        required
+        autocomplete="email"
+        aria-label="Email address" />
+      <button type="submit" class="form-submit" id="submit-btn">Get the drop</button>
+    </form>
+
+    <div class="form-success" id="form-success" aria-live="polite">
+      <div class="form-success-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="form-success-text">You're on the list.</div>
+      <div class="form-success-sub">We'll email you when the first drop lands. Not before.</div>
+    </div>
+
+    <p class="form-meta" id="form-meta">No spam. Just drops.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>&copy; 2026 GoFirst</span>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/app">App</a>
+      <a href="mailto:hello@gofirstbrand.com">Contact</a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ───────────────────────────────────────────────────────────────
+     WAITLIST FORM HANDLER
+     ─────────────────────────────────────────────────────────────
+     Currently a placeholder — submissions show success UI but
+     DO NOT capture emails anywhere yet.
+
+     TO WIRE UP TO KLAVIYO:
+     Option A (recommended) — Klaviyo public API:
+       1. Get your list ID from Klaviyo (Lists & Segments → click list
+          → URL ends with /list/XXXXXX — that's your ID)
+       2. Get your public API key (Account → Settings → API Keys)
+       3. Replace the TODO block below with the fetch() call shown.
+
+     Option B — Drop in Klaviyo's hosted form embed:
+       Replace <form class="form-wrap"> ... </form> entirely with the
+       embed snippet from Klaviyo (Sign-Up Forms → Embed). You'll lose
+       the custom styling but gain Klaviyo's full form features.
+     ─────────────────────────────────────────────────────────────── -->
+<script>
+  (function () {
+    var form = document.getElementById('waitlist-form');
+    var submitBtn = document.getElementById('submit-btn');
+    var successEl = document.getElementById('form-success');
+    var metaEl = document.getElementById('form-meta');
+
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function showError(msg) {
+      form.classList.add('error');
+      metaEl.classList.add('error-state');
+      metaEl.textContent = msg;
+    }
+
+    function clearError() {
+      form.classList.remove('error');
+      metaEl.classList.remove('error-state');
+      metaEl.textContent = 'No spam. Just drops.';
+    }
+
+    function showSuccess() {
+      form.classList.add('hidden');
+      metaEl.classList.add('hidden');
+      successEl.classList.add('show');
+    }
+
+    form.addEventListener('input', clearError);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var email = form.email.value.trim();
+      if (!EMAIL_RE.test(email)) {
+        showError('Need a valid email.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      // ─── TODO: Replace with Klaviyo subscription call ───
+      // Example using Klaviyo's client API (public, browser-safe):
+      //
+      // fetch('https://a.klaviyo.com/client/subscriptions/?company_id=YOUR_PUBLIC_KEY', {
+      //   method: 'POST',
+      //   headers: {
+      //     'Content-Type': 'application/json',
+      //     'revision': '2024-10-15'
+      //   },
+      //   body: JSON.stringify({
+      //     data: {
+      //       type: 'subscription',
+      //       attributes: {
+      //         custom_source: 'GoFirst Apparel waitlist',
+      //         profile: {
+      //           data: {
+      //             type: 'profile',
+      //             attributes: { email: email }
+      //           }
+      //         }
+      //       },
+      //       relationships: {
+      //         list: { data: { type: 'list', id: 'YOUR_LIST_ID' } }
+      //       }
+      //     }
+      //   })
+      // })
+      // .then(function (res) {
+      //   if (!res.ok) throw new Error('Klaviyo error');
+      //   showSuccess();
+      // })
+      // .catch(function () {
+      //   submitBtn.disabled = false;
+      //   submitBtn.textContent = 'Get the drop';
+      //   showError('Something broke. Try again?');
+      // });
+
+      // Placeholder: simulate success after a beat
+      console.log('[GoFirst Apparel waitlist] Captured (placeholder, not wired):', email);
+      setTimeout(showSuccess, 400);
+      // ──────────────────────────────────────────────────────
+    });
+  })();
+</script>
+</body>
+</html>
